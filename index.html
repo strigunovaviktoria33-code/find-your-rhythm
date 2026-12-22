@@ -4,172 +4,293 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Найди свой ритм</title>
+<title>Найди свой ритм — фитнес-квест</title>
+
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --bg: #f5f3f7;
+  --card: #ffffff;
+  --ink: #292632;
+  --muted: #817c8a;
+  --accent: #9276ad;
+  --accent-dark: #72558d;
+  --soft: #eee8f3;
+  --line: #e8e3ec;
 }
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--ink);
   font-family: Arial, sans-serif;
-  background: #f5f3fa;
-  color: #292536;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  padding: 24px 16px;
 }
 
 .container {
   width: 100%;
-  max-width: 520px;
-  background: white;
-  padding: 35px;
+  max-width: 650px;
+  margin: auto;
+  background: var(--card);
   border-radius: 25px;
-  box-shadow: 0 12px 40px #33204b12;
+  padding: 38px;
+  box-shadow: 0 15px 50px #33204412;
 }
 
 .logo {
   text-align: center;
-  font-size: 13px;
-  letter-spacing: 3px;
-  color: #9575b5;
-  margin-bottom: 25px;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--accent);
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+.hero {
+  text-align: center;
+  padding: 20px 0 30px;
+}
+
+.hero-symbol {
+  font-size: 58px;
+  margin-bottom: 15px;
 }
 
 h1 {
-  text-align: center;
-  font-size: 30px;
-  margin-bottom: 12px;
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 10px 0;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
 }
 
 .subtitle {
-  text-align: center;
-  color: #81798d;
-  line-height: 1.6;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.quote {
+  background: var(--soft);
+  padding: 20px;
+  border-radius: 16px;
+  line-height: 1.65;
+  margin: 24px 0;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 13px;
+  padding: 17px;
+  background: var(--accent);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+  margin-top: 12px;
+}
+
+.btn:hover { background: var(--accent-dark); }
+
+.btn.secondary {
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.btn.secondary:hover { background: var(--soft); }
+
+.stage-label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 9px;
 }
 
 .progress {
   height: 7px;
-  background: #eee9f4;
-  border-radius: 10px;
-  margin: 25px 0;
+  background: #eeeaf1;
+  border-radius: 20px;
   overflow: hidden;
+  margin-bottom: 30px;
 }
 
 .progress-bar {
   height: 100%;
-  width: 0%;
-  background: #a78ac5;
+  width: 0;
+  background: var(--accent);
   transition: .3s;
-}
-
-.stage {
-  color: #9876b2;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin-bottom: 15px;
 }
 
 .question {
   font-size: 21px;
-  line-height: 1.4;
-  margin-bottom: 25px;
+  line-height: 1.5;
+  margin: 20px 0;
 }
 
 .answers {
   display: grid;
-  gap: 12px;
-}
-
-button {
-  cursor: pointer;
-  font-size: 16px;
-  font-family: inherit;
-  transition: .2s;
+  gap: 11px;
+  margin-top: 25px;
 }
 
 .answer {
   background: white;
-  border: 1px solid #e5ddec;
+  color: var(--ink);
+  border: 1px solid var(--line);
   border-radius: 13px;
   padding: 16px;
+  font-size: 15px;
   text-align: left;
-  color: #393143;
+  cursor: pointer;
+  line-height: 1.4;
 }
 
 .answer:hover {
-  background: #f4eff9;
-  border-color: #a78ac5;
+  background: var(--soft);
+  border-color: var(--accent);
 }
 
-.answer:disabled {
-  cursor: default;
-  opacity: .8;
-}
+.answer:disabled { cursor: default; opacity: .8; }
 
 .feedback {
   display: none;
-  background: #f4eff9;
-  padding: 18px;
-  border-radius: 14px;
-  margin-top: 20px;
+  background: var(--soft);
+  border-radius: 15px;
+  padding: 19px;
+  margin-top: 22px;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.feedback strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent-dark);
+}
+
+.field {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 16px;
+  margin: 10px 0;
+  font-family: inherit;
+}
+
+.center { text-align: center; }
+
+.certificate {
+  border: 2px solid #b39bc6;
+  padding: 35px 22px;
+  margin-top: 25px;
+  text-align: center;
+  background: #fbf9fc;
+  position: relative;
+}
+
+.cert-small {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--accent);
+}
+
+.cert-title {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  color: #59446c;
+  margin: 25px 0;
+}
+
+.cert-name {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: #76588d;
+  border-bottom: 1px solid #b39bc6;
+  padding: 10px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.cert-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 35px;
+  font-size: 11px;
+  color: var(--muted);
+  gap: 10px;
+}
+
+.result {
+  font-size: 38px;
+  color: var(--accent-dark);
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--muted);
   line-height: 1.6;
 }
 
-.next {
-  display: none;
-  width: 100%;
-  margin-top: 20px;
-  padding: 16px;
-  background: #9876b2;
-  color: white;
-  border: none;
-  border-radius: 13px;
+@media(max-width: 520px) {
+  .container { padding: 25px 20px; }
+  h1 { font-size: 28px; }
+  .question { font-size: 19px; }
+  .certificate { padding: 25px 14px; }
+  .cert-title { font-size: 26px; }
+  .cert-name { font-size: 22px; }
 }
 
-.next:hover {
-  background: #80609d;
-}
-
-.screen {
-  display: none;
-}
-
-.screen.active {
-  display: block;
-}
-
-.center {
-  text-align: center;
-}
-
-.emoji {
-  font-size: 48px;
-  margin-bottom: 15px;
-}
-
-.restart {
-  background: #9876b2;
-  color: white;
-  border: none;
-  padding: 16px 25px;
-  border-radius: 13px;
-  margin-top: 20px;
-}
-
-@media(max-width: 480px) {
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
   .container {
-    padding: 25px 20px;
+    box-shadow: none;
+    max-width: none;
+    width: 100%;
+    padding: 0;
   }
-  h1 {
-    font-size: 25px;
+  .logo, .no-print, #intro, #quiz {
+    display: none !important;
   }
-  .question {
-    font-size: 19px;
+  #finish {
+    display: block !important;
+  }
+  #finish > *:not(.certificate) {
+    display: none !important;
+  }
+  .certificate {
+    display: block !important;
+    margin: 35px;
+    min-height: 550px;
+    padding: 75px 35px;
+    background: white;
+    break-inside: avoid;
   }
 }
 </style>
@@ -178,139 +299,336 @@ button {
 <body>
 <div class="container">
 
-  <div class="logo">НАЙДИ СВОЙ РИТМ</div>
+<div class="logo">НАЙДИ СВОЙ РИТМ</div>
 
-  <div id="intro" class="screen active">
-    <div class="emoji center">💜</div>
+<!-- СТАРТ -->
+<section id="intro" class="screen active">
+  <div class="hero">
+    <div class="hero-symbol">✳</div>
+    <div class="stage-label">ТВОЙ ФИТНЕС-КВЕСТ</div>
     <h1>Найди свой ритм</h1>
     <p class="subtitle">
-      Шесть этапов, которые помогут лучше
-      узнать себя, свои привычки и отношение
-      к физической активности.
+      Фитнес — это не про идеальность.
+      Это про движение, которое становится частью твоей жизни.
     </p>
-    <button class="next" style="display:block"
-      onclick="startQuiz()">Начать квест 🚀</button>
   </div>
 
-  <div id="quiz" class="screen">
-    <div class="stage" id="stage"></div>
-    <div class="progress">
-      <div class="progress-bar" id="bar"></div>
+  <div class="quote">
+    Здесь тебя ждут 10 фитнес-мифов, вопросы о твоих привычках,
+    выбор комфортной активности и создание собственного плана.
+    <br><br>
+    Никаких соревнований и чужих нормативов.
+    Только знания, осознанность и твой собственный ритм.
+  </div>
+
+  <p class="small center">6 этапов · 10 мифов · Именной сертификат</p>
+
+  <button class="btn" onclick="startQuiz()">
+    Начать квест →
+  </button>
+</section>
+
+<!-- ВОПРОСЫ -->
+<section id="quiz" class="screen">
+  <div class="progress-info">
+    <span id="stageName"></span>
+    <span id="counter"></span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="bar"></div>
+  </div>
+
+  <div class="stage-label" id="typeLabel"></div>
+  <h2 class="question" id="question"></h2>
+  <p class="subtitle" id="description"></p>
+
+  <div class="answers" id="answers"></div>
+
+  <div class="feedback" id="feedback">
+    <strong id="feedbackTitle"></strong>
+    <span id="feedbackText"></span>
+  </div>
+
+  <button class="btn" id="next" style="display:none"
+    onclick="nextQuestion()">Продолжить →</button>
+</section>
+
+<!-- ФИНАЛ -->
+<section id="finish" class="screen center">
+  <div class="hero-symbol">✳</div>
+  <div class="stage-label">ТВОЙ ПУТЬ ПРОЙДЕН</div>
+  <h1>Ты нашла свой ритм!</h1>
+
+  <p class="subtitle">
+    Ты познакомилась с основами разумного фитнеса,
+    разобрала распространённые мифы и определила,
+    каким может быть твой комфортный путь к активности.
+  </p>
+
+  <div class="result" id="score"></div>
+  <p class="small">Правильных ответов из 10 вопросов о мифах</p>
+
+  <div class="quote" id="personalSummary"></div>
+
+  <h2>Твой сертификат</h2>
+  <p class="subtitle">
+    Введи имя, которое нужно указать в сертификате.
+  </p>
+
+  <input class="field" id="participant"
+    placeholder="Имя и фамилия">
+
+  <div class="certificate" id="certificate">
+    <div class="cert-small">НАЙДИ СВОЙ РИТМ</div>
+    <div class="cert-title">Сертификат</div>
+    <p>о прохождении фитнес-квеста</p>
+    <div class="cert-name" id="certName">
+      Твоё имя
     </div>
-    <h2 class="question" id="question"></h2>
-    <div class="answers" id="answers"></div>
-    <div class="feedback" id="feedback"></div>
-    <button class="next" id="next"
-      onclick="nextQuestion()">Далее →</button>
+    <p class="subtitle">
+      успешно прошла интерактивный квест
+      «Найди свой ритм» и познакомилась
+      с принципами комфортной физической активности.
+    </p>
+    <div class="result" id="certScore"></div>
+    <p class="small">
+      Регулярность · Осознанность · Свой темп
+    </p>
+    <div class="cert-footer">
+      <span>Дата: <span id="certDate"></span></span>
+      <span>НАЙДИ СВОЙ РИТМ ✳</span>
+    </div>
   </div>
 
-  <div id="finish" class="screen center">
-    <div class="emoji">🎉</div>
-    <h1>Квест пройден!</h1>
-    <p class="subtitle">
-      Ты прошла все шесть этапов и узнала
-      немного больше о своей мотивации,
-      привычках и отношении к активности.
-    </p>
-    <p>
-      Не подстраивайся под чужие рамки,
-      создавай свой ритм! 💜
-    </p>
-    <button class="restart" onclick="restartQuiz()">
-      Пройти ещё раз
-    </button>
-  </div>
+  <button class="btn no-print" onclick="printCertificate()">
+    Скачать сертификат / PDF ↓
+  </button>
+
+  <button class="btn secondary no-print" onclick="restartQuiz()">
+    Пройти квест ещё раз
+  </button>
+
+  <p class="small no-print">
+    Для сохранения сертификата выбери в окне печати
+    «Сохранить как PDF».
+  </p>
+</section>
 
 </div>
 
 <script>
 const questions = [
+
+/* ЭТАП 1 — МИФЫ */
+
 {
- stage: "ЭТАП 1 · МИФ ИЛИ ПРАВДА?",
- question: "«Чтобы тренировка была эффективной, нужно каждый раз заниматься до полного изнеможения».",
- answers: ["✅ Правда", "❌ Миф"],
+ stage: "ЭТАП 1 · РАЗРУШАЕМ МИФЫ",
+ type: "МИФ ИЛИ ПРАВДА · 1/10",
+ question: "Чтобы тренировка была эффективной, нужно каждый раз заниматься до полного изнеможения.",
+ description: "Как думаешь, это правда или миф?",
+ answers: ["Правда", "Миф"],
  correct: 1,
- success: "🎉 Правильно! Это миф! Эффективность тренировки зависит от регулярности, подходящей нагрузки и восстановления. Не нужно каждый раз выкладываться на 100%.",
- fail: "😊 Не совсем! Это миф. Эффективная тренировка не обязательно должна доводить до изнеможения. Важны подходящая нагрузка и восстановление."
+ success: "Правильно! Эффективность зависит от подходящей нагрузки, регулярности и восстановления. Полное изнеможение не является целью тренировки.",
+ fail: "Это миф! Не нужно каждый раз доводить себя до полного изнеможения. Важнее подходящая нагрузка и восстановление."
 },
+
 {
- stage: "ЭТАП 1 · МИФ ИЛИ ПРАВДА?",
- question: "«Если хочешь добиться результата, тренироваться нужно каждый день».",
- answers: ["✅ Правда", "❌ Миф"],
+ stage: "ЭТАП 1 · РАЗРУШАЕМ МИФЫ",
+ type: "МИФ ИЛИ ПРАВДА · 2/10",
+ question: "Чтобы добиться результата, необходимо тренироваться каждый день.",
+ description: "Выбирай свой ответ.",
+ answers: ["Правда", "Миф"],
  correct: 1,
- success: "🎉 Правильно! Ежедневные тренировки не обязательны. Регулярность, подходящая нагрузка и восстановление гораздо важнее.",
- fail: "😊 Не совсем! Это миф. Организму необходимо время на восстановление. Необязательно заниматься каждый день."
+ success: "Верно! Ежедневные тренировки не являются обязательным условием. Отдых — важная часть физической активности.",
+ fail: "Это миф! Организму нужно время на восстановление. Частоту занятий важно подбирать под свои возможности."
 },
+
 {
- stage: "ЭТАП 2 · ПОЗНАКОМЬСЯ С СОБОЙ",
+ stage: "ЭТАП 1 · РАЗРУШАЕМ МИФЫ",
+ type: "МИФ ИЛИ ПРАВДА · 3/10",
+ question: "Если после тренировки нет сильной мышечной боли, значит занятие прошло бесполезно.",
+ description: "Что думаешь?",
+ answers: ["Правда", "Миф"],
+ correct: 1,
+ success: "Правильно! Отсутствие боли не означает, что тренировка была неэффективной.",
+ fail: "Это миф! Мышечная боль не является показателем качества тренировки. Не нужно стремиться к болезненным ощущениям."
+},
+
+{
+ stage: "ЭТАП 1 · РАЗРУШАЕМ МИФЫ",
+ type: "МИФ ИЛИ ПРАВДА · 4/10",
+ question: "Можно изменить форму только одной выбранной части тела, тренируя исключительно её.",
+ description: "Например, выполнять упражнения только на живот, чтобы изменить именно эту область.",
+ answers: ["Правда", "Миф"],
+ correct: 1,
+ success: "Верно! Нельзя гарантировать локальное изменение жировых запасов упражнениями для отдельной зоны. Упражнения развивают мышцы и навыки движения.",
+ fail: "Это миф! Упражнения на отдельную зону не позволяют управлять изменениями только в этой части тела."
+},
+
+{
+ stage: "ЭТАП 1 · РАЗРУШАЕМ МИФЫ",
+ type: "МИФ ИЛИ ПРАВДА · 5/10",
+ question: "Чем больше пота во время тренировки, тем эффективнее занятие.",
+ description: "Правда или миф?",
+ answers: ["Правда", "Миф"],
+ correct: 1,
+ success: "Правильно! Пот помогает организму регулировать температуру. Его количество не показывает эффективность тренировки.",
+ fail: "Это миф! Потливость зависит от температуры, условий и особенностей организма, а не только от нагрузки."
+},
+
+{
+ stage: "ЭТАП 1 · РАЗРУШАЕМ МИФЫ",
+ type: "МИФ ИЛИ ПРАВДА · 6/10",
+ question: "Разминка перед тренировкой помогает подготовиться к нагрузке.",
+ description: "Выбирай ответ.",
+ answers: ["Правда", "Миф"],
+ correct: 0,
+ success: "Отлично! Разминка помогает постепенно подготовить тело к предстоящей активности.",
+ fail: "На самом деле это правда! Разминка помогает плавно перейти от покоя к нагрузке."
+},
+
+{
+ stage: "ЭТАП 1 · РАЗРУШАЕМ МИФЫ",
+ type: "МИФ ИЛИ ПРАВДА · 7/10",
+ question: "Отдых между тренировками — это такая же важная часть программы, как сами занятия.",
+ description: "Как считаешь?",
+ answers: ["Правда", "Миф"],
+ correct: 0,
+ success: "Верно! Восстановление помогает организму адаптироваться к нагрузке.",
+ fail: "Это правда! Отдых — необходимая часть физической активности."
+},
+
+{
+ stage: "ЭТАП 1 · РАЗРУШАЕМ МИФЫ",
+ type: "МИФ ИЛИ ПРАВДА · 8/10",
+ question: "Короткая прогулка и небольшая разминка тоже считаются физической активностью.",
+ description: "Правда или миф?",
+ answers: ["Правда", "Миф"],
+ correct: 0,
+ success: "Правильно! Не вся активность должна выглядеть как полноценная тренировка. Движение в течение дня тоже имеет значение.",
+ fail: "Это правда! Прогулки, разминка и повседневное движение тоже важны."
+},
+
+{
+ stage: "ЭТАП 1 · РАЗРУШАЕМ МИФЫ",
+ type: "МИФ ИЛИ ПРАВДА · 9/10",
+ question: "Если пропустила тренировку, значит нарушила весь свой план и нужно начинать заново.",
+ description: "Что думаешь?",
+ answers: ["Правда", "Миф"],
+ correct: 1,
+ success: "Верно! Один пропуск не обнуляет привычки. Можно просто вернуться к комфортному расписанию.",
+ fail: "Это миф! В жизни бывают разные обстоятельства. Не нужно воспринимать пропуск как неудачу."
+},
+
+{
+ stage: "ЭТАП 1 · РАЗРУШАЕМ МИФЫ",
+ type: "МИФ ИЛИ ПРАВДА · 10/10",
+ question: "Физическая активность должна подстраиваться под жизнь человека, а не вся жизнь — под тренировки.",
+ description: "Последний вопрос викторины!",
+ answers: ["Правда", "Миф"],
+ correct: 0,
+ success: "Отлично! Это один из главных принципов нашего проекта. Фитнес должен быть частью жизни, а не источником постоянного давления.",
+ fail: "На самом деле это правда! Удобный формат активности помогает сделать движение устойчивой привычкой."
+},
+
+/* ЭТАП 2 */
+
+{
+ stage: "ЭТАП 2 · ЗНАКОМСТВО С СОБОЙ",
+ type: "ТВОЯ МОТИВАЦИЯ",
  question: "Что больше всего привлекает тебя в физической активности?",
+ description: "Выбери то, что сейчас ближе всего.",
  answers: [
- "✨ Хорошее самочувствие",
- "💪 Сила и выносливость",
- "🧘 Снятие стресса",
- "🎯 Новые привычки"
+  "Хорошее самочувствие",
+  "Больше энергии в повседневной жизни",
+  "Сила и новые навыки",
+  "Удовольствие от движения"
  ],
- feedback: "Здорово! Теперь ты немного лучше понимаешь свою мотивацию. Твоя причина заниматься спортом может меняться. Главное — чтобы активность приносила пользу и удовольствие."
+ feedback: "Здорово! Осознание собственной мотивации помогает выбрать формат активности, который будет иметь смысл именно для тебя."
 },
+
+/* ЭТАП 3 */
+
 {
- stage: "ЭТАП 3 · ТРЕНИРОВКА ПОД ТЕБЯ",
- question: "Какой формат активности тебе ближе?",
+ stage: "ЭТАП 3 · ТВОЙ ФОРМАТ",
+ type: "ВЫБИРАЕМ АКТИВНОСТЬ",
+ question: "Где тебе комфортнее всего заниматься?",
+ description: "Здесь нет правильного или неправильного ответа.",
  answers: [
- "🏠 Домашние тренировки",
- "🏋️ Тренажёрный зал",
- "🚶 Прогулки и активный отдых",
- "🧘 Растяжка и йога"
+  "Дома",
+  "В тренажёрном зале",
+  "На улице",
+  "В группе или с тренером"
  ],
- feedback: "Отличный выбор! Самая подходящая активность — та, которую удобно включить в свою жизнь. Можно найти собственный формат и постепенно его развивать."
+ feedback: "Отлично! Удобное место и приятная атмосфера помогают сделать занятия частью обычной жизни."
 },
+
+/* ЭТАП 4 */
+
 {
- stage: "ЭТАП 4 · РАЗРУШАЕМ БАРЬЕРЫ",
- question: "Что чаще всего мешает тебе уделять время физической активности?",
+ stage: "ЭТАП 4 · ПРЕОДОЛЕВАЕМ БАРЬЕРЫ",
+ type: "ЧТО МЕШАЕТ?",
+ question: "Что чаще всего затрудняет регулярную физическую активность?",
+ description: "Выбери основной барьер.",
  answers: [
- "⏰ Нехватка времени",
- "😴 Усталость",
- "😕 Отсутствие мотивации",
- "🤷 Не знаю, с чего начать"
+  "Нехватка времени",
+  "Усталость после учёбы или работы",
+  "Сложно выбрать подходящую активность",
+  "Не хватает компании или поддержки"
  ],
- feedback: "Спасибо за честный ответ! Необязательно менять всё сразу. Иногда достаточно начать с небольшого шага: прогулки, лёгкой разминки или нескольких минут движения."
+ feedback: "Спасибо за честный ответ! Необязательно решать всё сразу. Маленькие изменения в расписании могут помочь найти место для движения."
 },
+
+/* ЭТАП 5 */
+
 {
- stage: "ЭТАП 5 · СОБЕРИ СВОЮ НЕДЕЛЮ",
- question: "Какой вариант активности на неделю кажется тебе комфортным?",
+ stage: "ЭТАП 5 · ТВОЯ НЕДЕЛЯ",
+ type: "СОСТАВЛЯЕМ ПЛАН",
+ question: "Какой вариант активности на неделю кажется тебе реалистичным?",
+ description: "Это не норматив и не обязательство. Просто твоя отправная точка.",
  answers: [
- "🌱 2 дня активности",
- "💜 3 дня активности",
- "🔥 4 дня активности",
- "🌿 Пока начну с малого"
+  "Несколько коротких занятий",
+  "Две комфортные тренировки",
+  "Три занятия разного формата",
+  "Пока хочу начать с прогулок"
  ],
- feedback: "Отлично! Это не обязательный норматив, а пример планирования. Количество занятий можно менять в зависимости от самочувствия и расписания. Отдых тоже важен."
+ feedback: "Отличный ориентир! План должен учитывать твой график, самочувствие и время на отдых. Его всегда можно изменить."
 },
+
+/* ЭТАП 6 */
+
 {
- stage: "ЭТАП 6 · ТВОЙ ФИТНЕС-МАРШРУТ",
+ stage: "ЭТАП 6 · ТВОЙ НОВЫЙ РИТМ",
+ type: "ЛИЧНОЕ ПРАВИЛО",
  question: "Какое правило ты хочешь взять с собой после прохождения квеста?",
+ description: "Выбери мысль, которая лучше всего отражает твой подход.",
  answers: [
- "💜 Регулярность важнее идеала",
- "🌱 Начинать нужно постепенно",
- "✨ Активность должна приносить удовольствие",
- "🧘 Важно прислушиваться к себе"
+  "Регулярность важнее идеала",
+  "Начинать можно с малого",
+  "Активность должна приносить удовольствие",
+  "Важно прислушиваться к себе"
  ],
- feedback: "Это отличный ориентир! Помни, что твой путь не обязан совпадать с чужим. Выбирай комфортный темп и замечай свой прогресс."
+ feedback: "Это отличный ориентир! Твой путь не обязан совпадать с чужим. Главное — найти комфортный и устойчивый формат."
 }
+
 ];
 
 let current = 0;
-let selectedAnswers = [];
+let correctCount = 0;
+let answersLog = [];
 
 function showScreen(id) {
  document.querySelectorAll(".screen").forEach(s =>
-   s.classList.remove("active")
+  s.classList.remove("active")
  );
  document.getElementById(id).classList.add("active");
 }
 
 function startQuiz() {
  current = 0;
- selectedAnswers = [];
+ correctCount = 0;
+ answersLog = [];
  showScreen("quiz");
  renderQuestion();
 }
@@ -318,20 +636,26 @@ function startQuiz() {
 function renderQuestion() {
  const q = questions[current];
 
- document.getElementById("stage").textContent = q.stage;
- document.getElementById("question").textContent = q.question;
+ document.getElementById("stageName").textContent = q.stage;
+ document.getElementById("counter").textContent =
+  (current + 1) + " / " + questions.length;
+
  document.getElementById("bar").style.width =
-   (current / questions.length * 100) + "%";
+  (current / questions.length * 100) + "%";
+
+ document.getElementById("typeLabel").textContent = q.type;
+ document.getElementById("question").textContent = q.question;
+ document.getElementById("description").textContent = q.description;
 
  const answers = document.getElementById("answers");
  answers.innerHTML = "";
 
  q.answers.forEach((answer, index) => {
-   const btn = document.createElement("button");
-   btn.className = "answer";
-   btn.textContent = answer;
-   btn.onclick = () => selectAnswer(index);
-   answers.appendChild(btn);
+  const button = document.createElement("button");
+  button.className = "answer";
+  button.textContent = answer;
+  button.onclick = () => selectAnswer(index);
+  answers.appendChild(button);
  });
 
  document.getElementById("feedback").style.display = "none";
@@ -340,44 +664,101 @@ function renderQuestion() {
 
 function selectAnswer(index) {
  const q = questions[current];
- selectedAnswers[current] = q.answers[index];
+ const isMyth = current < 10;
+ const correct = isMyth && index === q.correct;
 
- const buttons = document.querySelectorAll(".answer");
- buttons.forEach((btn, i) => {
-   btn.disabled = true;
-   if (i === index) {
-     btn.style.borderColor = "#9876b2";
-     btn.style.background = "#f4eff9";
-   }
+ if (correct) correctCount++;
+
+ answersLog.push({
+  stage: q.stage,
+  answer: q.answers[index]
  });
 
- let message = q.feedback || (
-   index === q.correct ? q.success : q.fail
- );
+ document.querySelectorAll(".answer").forEach((btn, i) => {
+  btn.disabled = true;
+  if (i === index) {
+   btn.style.background = "#eee8f3";
+   btn.style.borderColor = "#9276ad";
+  }
+ });
 
  const feedback = document.getElementById("feedback");
- feedback.textContent = message;
+
+ if (isMyth) {
+  document.getElementById("feedbackTitle").textContent =
+   correct ? "✓ Правильно!" : "Ничего страшного!";
+  document.getElementById("feedbackText").textContent =
+   correct ? q.success : q.fail;
+ } else {
+  document.getElementById("feedbackTitle").textContent =
+   "💜 Твой выбор принят";
+  document.getElementById("feedbackText").textContent = q.feedback;
+ }
+
  feedback.style.display = "block";
 
  const next = document.getElementById("next");
  next.style.display = "block";
- next.textContent =
-   current === questions.length - 1
-   ? "Завершить квест 🎉"
-   : "Следующий вопрос →";
+ next.textContent = current === questions.length - 1
+  ? "Завершить квест ✳"
+  : "Следующий этап →";
 }
 
 function nextQuestion() {
  current++;
+
  if (current >= questions.length) {
-   document.getElementById("bar").style.width = "100%";
-   showScreen("finish");
+  finishQuiz();
  } else {
-   renderQuestion();
+  renderQuestion();
  }
 }
 
+function finishQuiz() {
+ showScreen("finish");
+
+ document.getElementById("bar").style.width = "100%";
+ document.getElementById("score").textContent =
+  correctCount + " / 10";
+
+ document.getElementById("certScore").textContent =
+  correctCount + " / 10";
+
+ let summary =
+  correctCount >= 8
+   ? "Ты отлично разбираешься в основных принципах разумного фитнеса. Продолжай опираться на знания и собственные ощущения!"
+   : correctCount >= 5
+   ? "Ты уже знаешь немало о фитнесе! Теперь у тебя есть новые знания, которые помогут осознаннее подходить к физической активности."
+   : "Квест помог познакомиться с важными принципами фитнеса. Необязательно знать всё заранее — главное, сохранять интерес и узнавать новое.";
+
+ document.getElementById("personalSummary").textContent = summary;
+
+ document.getElementById("certDate").textContent =
+  new Date().toLocaleDateString("ru-RU");
+
+ document.getElementById("participant").value = "";
+ document.getElementById("certName").textContent = "Твоё имя";
+}
+
+document.getElementById("participant").addEventListener("input", function() {
+ document.getElementById("certName").textContent =
+  this.value.trim() || "Твоё имя";
+});
+
+function printCertificate() {
+ const name = document.getElementById("participant").value.trim();
+
+ if (!name) {
+  alert("Пожалуйста, введи имя для сертификата.");
+  return;
+ }
+
+ document.getElementById("certName").textContent = name;
+ window.print();
+}
+
 function restartQuiz() {
+ document.getElementById("participant").value = "";
  startQuiz();
 }
 </script>
